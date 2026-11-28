@@ -111,7 +111,7 @@
   {
     "id": "10",
     "name": "Emerald Ape #170",
-    "category": "Arte digital",
+    "category": "Fotografia",
     "network": "Ethereum",
     "priceEth": "0.99",
     "image": "/images/nft-1.png",
@@ -123,7 +123,7 @@
   {
     "id": "11",
     "name": "Sage Nomad #177",
-    "category": "Colecionáveis",
+    "category": "Música",
     "network": "Polygon",
     "priceEth": "1.59",
     "image": "/images/nft-2.png",
@@ -135,7 +135,7 @@
   {
     "id": "12",
     "name": "Neon Vessel #184",
-    "category": "Generativa",
+    "category": "Arte 3D",
     "network": "Solana",
     "priceEth": "1.99",
     "image": "/images/nft-3.png",
@@ -147,7 +147,7 @@
   {
     "id": "13",
     "name": "Cosmic Bloom #191",
-    "category": "Arte 3D",
+    "category": "Colecionáveis",
     "network": "Ethereum",
     "priceEth": "1.39",
     "image": "/images/nft-2.png",
@@ -159,7 +159,7 @@
   {
     "id": "14",
     "name": "Violet Nomad #198",
-    "category": "Colecionáveis",
+    "category": "Generativa",
     "network": "Polygon",
     "priceEth": "1.59",
     "image": "/images/nft-2.png",
@@ -171,7 +171,7 @@
   {
     "id": "15",
     "name": "Ivory Baron #205",
-    "category": "Fotografia",
+    "category": "Jogos",
     "network": "Solana",
     "priceEth": "1.59",
     "image": "/images/nft-3.png",
@@ -183,7 +183,7 @@
   {
     "id": "16",
     "name": "Golden Beat #212",
-    "category": "Música",
+    "category": "Assinaturas",
     "network": "Ethereum",
     "priceEth": "0.89",
     "image": "/images/nft-4.png",
@@ -195,7 +195,7 @@
   {
     "id": "17",
     "name": "Golden Pulse #219",
-    "category": "Música",
+    "category": "Utilidade",
     "network": "Polygon",
     "priceEth": "0.79",
     "image": "/images/nft-4.png",
@@ -207,7 +207,7 @@
   {
     "id": "18",
     "name": "Golden Signal #226",
-    "category": "Jogos",
+    "category": "Arte digital",
     "network": "Solana",
     "priceEth": "0.49",
     "image": "/images/nft-4.png",
@@ -219,7 +219,7 @@
   {
     "id": "19",
     "name": "Emerald Ape #233",
-    "category": "Arte digital",
+    "category": "Fotografia",
     "network": "Ethereum",
     "priceEth": "1.39",
     "image": "/images/nft-1.png",
@@ -231,7 +231,7 @@
   {
     "id": "20",
     "name": "Sage Nomad #240",
-    "category": "Colecionáveis",
+    "category": "Música",
     "network": "Polygon",
     "priceEth": "1.49",
     "image": "/images/nft-2.png",
@@ -243,7 +243,7 @@
   {
     "id": "21",
     "name": "Neon Vessel #247",
-    "category": "Generativa",
+    "category": "Arte 3D",
     "network": "Solana",
     "priceEth": "1.89",
     "image": "/images/nft-3.png",
@@ -255,7 +255,7 @@
   {
     "id": "22",
     "name": "Cosmic Bloom #254",
-    "category": "Arte 3D",
+    "category": "Colecionáveis",
     "network": "Ethereum",
     "priceEth": "1.29",
     "image": "/images/nft-2.png",
@@ -267,7 +267,7 @@
   {
     "id": "23",
     "name": "Violet Nomad #261",
-    "category": "Colecionáveis",
+    "category": "Generativa",
     "network": "Polygon",
     "priceEth": "1.49",
     "image": "/images/nft-2.png",
@@ -279,7 +279,7 @@
   {
     "id": "24",
     "name": "Ivory Baron #268",
-    "category": "Fotografia",
+    "category": "Jogos",
     "network": "Solana",
     "priceEth": "1.99",
     "image": "/images/nft-3.png",
@@ -291,7 +291,7 @@
   {
     "id": "25",
     "name": "Golden Beat #275",
-    "category": "Música",
+    "category": "Assinaturas",
     "network": "Ethereum",
     "priceEth": "0.79",
     "image": "/images/nft-4.png",
@@ -303,7 +303,7 @@
   {
     "id": "26",
     "name": "Golden Pulse #282",
-    "category": "Música",
+    "category": "Utilidade",
     "network": "Polygon",
     "priceEth": "0.69",
     "image": "/images/nft-4.png",
@@ -315,7 +315,7 @@
   {
     "id": "27",
     "name": "Golden Signal #289",
-    "category": "Jogos",
+    "category": "Arte digital",
     "network": "Solana",
     "priceEth": "0.39",
     "image": "/images/nft-4.png",
@@ -327,7 +327,7 @@
   {
     "id": "28",
     "name": "Emerald Ape #296",
-    "category": "Arte digital",
+    "category": "Fotografia",
     "network": "Ethereum",
     "priceEth": "1.29",
     "image": "/images/nft-1.png",
@@ -339,7 +339,7 @@
   {
     "id": "29",
     "name": "Sage Nomad #303",
-    "category": "Colecionáveis",
+    "category": "Música",
     "network": "Polygon",
     "priceEth": "1.89",
     "image": "/images/nft-2.png",
@@ -351,7 +351,7 @@
   {
     "id": "30",
     "name": "Neon Vessel #310",
-    "category": "Generativa",
+    "category": "Arte 3D",
     "network": "Solana",
     "priceEth": "1.79",
     "image": "/images/nft-3.png",

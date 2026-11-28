@@ -1,6 +1,11 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const file = 'public/data/nfts.json'
+const CATEGORIES = [
+  'Arte digital', 'Fotografia', 'Música', 'Arte 3D', 'Colecionáveis',
+  'Generativa', 'Jogos', 'Assinaturas', 'Utilidade',
+]
+
 const base = JSON.parse(readFileSync(file, 'utf8')).slice(0, 9)
 const result = [...base]
 
@@ -14,6 +19,7 @@ for (let i = 10; i <= 30; i++) {
     ...src,
     id: String(i),
     name: `${baseName} #${100 + i * 7}`,
+    category: CATEGORIES[i % 9],
     priceEth: price.toFixed(2),
     originalPriceEth: undefined,
     available: i % 6 === 0 ? 0 : (i % 7) + 1,

@@ -33,3 +33,8 @@ body {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+
+input[type="range"],
+input[type="checkbox"] {
+  accent-color: var(--color-accent);
+}

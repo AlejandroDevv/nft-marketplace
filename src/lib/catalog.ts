@@ -1,4 +1,5 @@
 import type { Nft } from '../types/nft'
+import { toWei } from './eth'
 
 export const SORT_OPTIONS = [
   { value: 'recent', label: 'Listados recentemente' },
@@ -13,6 +14,8 @@ export interface Filters {
   q: string
   categories: string[]
   networks: string[]
+  minPrice: string | null
+  maxPrice: string | null
   sort: SortKey
 }
 
@@ -21,15 +24,26 @@ export function parseSort(value: string | null): SortKey {
   return found ? found.value : 'recent'
 }
 
+// aceita só decimais como "1" ou "1.25"; qualquer outra coisa na URL é ignorada
+export function parsePrice(value: string | null): string | null {
+  return value && /^\d+(\.\d{1,2})?$/.test(value) ? value : null
+}
+
 export function applyFilters(nfts: Nft[], f: Filters): Nft[] {
   const q = f.q.trim().toLowerCase()
+  const min = f.minPrice ? toWei(f.minPrice) : null
+  const max = f.maxPrice ? toWei(f.maxPrice) : null
 
-  const result = nfts.filter(
-    (n) =>
+  const result = nfts.filter((n) => {
+    const price = toWei(n.priceEth)
+    return (
       (!q || n.name.toLowerCase().includes(q)) &&
       (f.categories.length === 0 || f.categories.includes(n.category)) &&
-      (f.networks.length === 0 || f.networks.includes(n.network)),
-  )
+      (f.networks.length === 0 || f.networks.includes(n.network)) &&
+      (min === null || price >= min) &&
+      (max === null || price <= max)
+    )
+  })
 
   return result.sort((a, b) => {
     switch (f.sort) {

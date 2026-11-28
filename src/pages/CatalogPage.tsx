@@ -6,11 +6,13 @@ import { NftCard } from '../components/NftCard'
 import { NftCardSkeleton } from '../components/NftCardSkeleton'
 import { FilterSidebar } from '../components/FilterSideBar'
 import { Pagination } from '../components/Pagination'
+import { Hero } from '../components/Hero'
 import {
   SORT_OPTIONS,
   applyFilters,
   paginate,
   parsePage,
+  parsePrice,
   parseSort,
 } from '../lib/catalog'
 
@@ -18,39 +20,40 @@ export default function CatalogPage() {
   const [nfts, setNfts] = useState<Nft[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const [params, setParams] = useSearchParams()
 
-  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    let cancelled = false
+    getNfts()
+      .then((data) => {
+        if (cancelled) return
+        setNfts(data)
+        setError(false)
+        setLoading(false)
+      })
+      .catch(() => {
+        if (cancelled) return
+        setError(true)
+        setLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [attempt])
 
-useEffect(() => {
-  let cancelled = false
-  getNfts()
-    .then((data) => {
-      if (cancelled) return
-      setNfts(data)
-      setError(false)
-      setLoading(false)
-    })
-    .catch(() => {
-      if (cancelled) return
-      setError(true)
-      setLoading(false)
-    })
-  return () => {
-    cancelled = true
+  function retry() {
+    setLoading(true)
+    setError(false)
+    setAttempt((a) => a + 1)
   }
-}, [attempt])
-
-function retry() {
-  setLoading(true)
-  setError(false)
-  setAttempt((a) => a + 1)
-}
 
   const filters = {
     q: params.get('q') ?? '',
     categories: params.getAll('category'),
     networks: params.getAll('network'),
+    minPrice: parsePrice(params.get('minPrice')),
+    maxPrice: parsePrice(params.get('maxPrice')),
     sort: parseSort(params.get('sort')),
   }
 
@@ -85,6 +88,16 @@ function retry() {
     setParams(next)
   }
 
+  function applyPrice(min: string | null, max: string | null) {
+    const next = new URLSearchParams(params)
+    if (min) next.set('minPrice', min)
+    else next.delete('minPrice')
+    if (max) next.set('maxPrice', max)
+    else next.delete('maxPrice')
+    next.delete('page')
+    setParams(next)
+  }
+
   function goToPage(n: number) {
     const next = new URLSearchParams(params)
     if (n > 1) next.set('page', String(n))
@@ -99,12 +112,16 @@ function retry() {
 
   return (
     <main className="mx-auto max-w-6xl p-6">
-      <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
+      <Hero />
+      <div id="catalogo" className="grid gap-8 lg:grid-cols-[240px_1fr]">
         <FilterSidebar
           nfts={nfts}
           categories={filters.categories}
           networks={filters.networks}
+          minPrice={filters.minPrice}
+          maxPrice={filters.maxPrice}
           onToggle={toggle}
+          onApplyPrice={applyPrice}
         />
 
         <section>
