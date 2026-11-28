@@ -60,7 +60,7 @@ export function Header() {
               to="/"
               end
               className={({ isActive }) =>
-                isActive ? 'border-b-2 border-accent pb-1 text-accent' : ''
+                isActive ? 'border-b-2 border-nav pb-1 text-nav' : ''
               }
             >
               Início

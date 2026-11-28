@@ -46,7 +46,6 @@ function Group({
                   type="checkbox"
                   checked={selected.includes(name)}
                   onChange={() => onChange(name)}
-                  className="accent-accent[#d98c4a]"
                 />
                 {name}
               </span>
@@ -107,7 +106,6 @@ function PriceFilter({
         value={lo}
         aria-valuetext={`${label(lo)} ETH`}
         onChange={(e) => setLo(Math.min(Number(e.target.value), hi))}
-        className="mb-2 w-full accent-accent[#d98c4a]"
       />
 
       <label htmlFor="price-max" className="text-xs text-muted">
@@ -122,7 +120,6 @@ function PriceFilter({
         value={hi}
         aria-valuetext={`${label(hi)} ETH`}
         onChange={(e) => setHi(Math.max(Number(e.target.value), lo))}
-        className="w-full accent-accent[#d98c4a]"
       />
 
       <p className="mt-2 text-sm" aria-live="polite">

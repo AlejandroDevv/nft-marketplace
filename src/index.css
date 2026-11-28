@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #120a08;
-  --color-surface: #1f1410;
-  --color-accent: #d98c4a;
-  --color-muted: #b89b86;
+  --color-bg: #140d0a;
+  --color-surface: #241612;
+  --color-accent: #d28a4c;
+  --color-nav: #e89b55;
+  --color-text: #f7f3ec;
+  --color-muted: #cfb28c;
   --font-sans: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 body {
   background: var(--color-bg);
-  color: #f5ede6;
+  color: var(--color-text);
   font-family: var(--font-sans);
 }
 
 .shimmer {
-  background: linear-gradient(90deg, #2a1c16 25%, #3a2820 50%, #2a1c16 75%);
+  background: linear-gradient(90deg, #241612 25%, #34231c 50%, #241612 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite linear;
 }
