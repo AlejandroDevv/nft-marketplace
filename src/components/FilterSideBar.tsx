@@ -36,7 +36,7 @@ function Group({
                   type="checkbox"
                   checked={selected.includes(name)}
                   onChange={() => onChange(name)}
-                  className="accent-[#d98c4a]"
+                  className="accent-accent[#d98c4a]"
                 />
                 {name}
               </span>

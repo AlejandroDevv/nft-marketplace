@@ -44,3 +44,21 @@ export function applyFilters(nfts: Nft[], f: Filters): Nft[] {
     }
   })
 }
+
+export const PAGE_SIZE = 9
+
+export function parsePage(value: string | null): number {
+  const n = Number.parseInt(value ?? '', 10)
+  return Number.isInteger(n) && n >= 1 ? n : 1
+}
+
+export function paginate<T>(items: T[], page: number) {
+  const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE))
+  const current = Math.min(page, totalPages)
+  const start = (current - 1) * PAGE_SIZE
+  return {
+    items: items.slice(start, start + PAGE_SIZE),
+    page: current,
+    totalPages,
+  }
+}

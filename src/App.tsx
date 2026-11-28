@@ -4,8 +4,15 @@ import { getNfts } from './services/nfts'
 import type { Nft } from './types/nft'
 import { NftCard } from './components/NftCard'
 import { NftCardSkeleton } from './components/NftCardSkeleton'
-import { FilterSidebar } from './components/FilterSidebar'
-import { SORT_OPTIONS, applyFilters, parseSort } from './lib/catalog'
+import { FilterSidebar } from './components/FilterSideBar'
+import { Pagination } from './components/Pagination'
+import {
+  SORT_OPTIONS,
+  applyFilters,
+  paginate,
+  parsePage,
+  parseSort,
+} from './lib/catalog'
 
 export default function App() {
   const [nfts, setNfts] = useState<Nft[]>([])
@@ -31,10 +38,15 @@ export default function App() {
     sort: parseSort(params.get('sort')),
   }
 
-  const visible = useMemo(
+  const filtered = useMemo(
     () => applyFilters(nfts, filters),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [nfts, params],
+  )
+
+  const { items: visible, page, totalPages } = paginate(
+    filtered,
+    parsePage(params.get('page')),
   )
 
   function setValue(key: string, value: string, replace = false) {
@@ -55,6 +67,14 @@ export default function App() {
     updated.forEach((v) => next.append(key, v))
     next.delete('page')
     setParams(next)
+  }
+
+  function goToPage(n: number) {
+    const next = new URLSearchParams(params)
+    if (n > 1) next.set('page', String(n))
+    else next.delete('page')
+    setParams(next)
+    window.scrollTo({ top: 0 })
   }
 
   function clearFilters() {
@@ -118,11 +138,11 @@ export default function App() {
             </div>
           ) : loading ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, i) => (
+              {Array.from({ length: 9 }).map((_, i) => (
                 <NftCardSkeleton key={i} />
               ))}
             </div>
-          ) : visible.length === 0 ? (
+          ) : filtered.length === 0 ? (
             <div role="status">
               <p>Nenhum NFT encontrado com esses filtros.</p>
               <button
@@ -133,11 +153,18 @@ export default function App() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {visible.map((nft) => (
-                <NftCard key={nft.id} nft={nft} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {visible.map((nft) => (
+                  <NftCard key={nft.id} nft={nft} />
+                ))}
+              </div>
+              <Pagination
+                page={page}
+                totalPages={totalPages}
+                onChange={goToPage}
+              />
+            </>
           )}
         </section>
       </div>
