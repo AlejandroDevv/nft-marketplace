@@ -62,7 +62,10 @@ skeleton ocultado de leitores de tela e animação desativada com `prefers-reduc
 - **Cabeçalho:** Mercado, Criadores, Aprenda e Entrar aparecem desativados (páginas fora do escopo).
   A lupa leva ao catálogo, onde está a busca.
 - **Hero:** o carrossel (três pontos) não foi implementado; o botão "Explorar" rola até o catálogo.
-- **Abas "Novos lançamentos" e "Em alta"**, banners de promoção, "Diário da Cunhagem",
+- **Abas "Novos lançamentos" e "Em alta"**, newsletter e rodapé: não implementados. Os campos
+  `listedAt` e `trending` já existem nos dados.
+- **Diário da Cunhagem:** conteúdo estático; o "Ler mais" aparece desativado porque as páginas dos
+  artigos estão fora do escopo.
   newsletter e rodapé: não implementados. Os campos `listedAt` e `trending` já existem nos dados.
 - **Imagens:** exportadas do Figma (4 imagens reaproveitadas pelos 30 NFTs).
 

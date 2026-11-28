@@ -6,7 +6,9 @@ import { NftCard } from '../components/NftCard'
 import { NftCardSkeleton } from '../components/NftCardSkeleton'
 import { FilterSidebar } from '../components/FilterSideBar'
 import { Pagination } from '../components/Pagination'
+import { Banners } from '../components/Banners'
 import { Hero } from '../components/Hero'
+import { Journal } from '../components/Journal'
 import {
   SORT_OPTIONS,
   applyFilters,
@@ -105,6 +107,13 @@ export default function CatalogPage() {
     setParams(next)
     window.scrollTo({ top: 0 })
   }
+  function explore(values: Record<string, string>) {
+  setParams(new URLSearchParams(values))
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  document
+    .getElementById('catalogo')
+    ?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+}
 
   function clearFilters() {
     setParams({})
@@ -201,6 +210,8 @@ export default function CatalogPage() {
           )}
         </section>
       </div>
+      <Banners onExplore={explore} />
+      <Journal />
     </main>
   )
 }

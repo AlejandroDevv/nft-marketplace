@@ -15,7 +15,7 @@ export function Hero() {
         <p className="text-xs tracking-widest">Bem-vindo à Kurio</p>
         <h1
           id="hero-title"
-          className="mt-4 text-3xl font-bold uppercase leading-snug md:text-4xl"
+          className="mt-4 text-3xl font-bold uppercase leading-tight md:text-[43px] md:leading-17.5"
         >
           Seja dono do futuro da arte digital
         </h1>
