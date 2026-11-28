@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { NftNotFoundError, getNft } from '../services/nfts'
 import { formatEth } from '../lib/format'
+import { AddToCartButton } from '../components/AddToCartButton'
 import type { Nft } from '../types/nft'
 
 type State =
@@ -26,6 +27,12 @@ function DetailSkeleton() {
 
 export default function NftDetailPage() {
   const { id = '' } = useParams()
+  // a key faz o React criar um componente novo a cada NFT,
+  // então o estado volta ao inicial sem precisar de setState no efeito
+  return <NftDetail key={id} id={id} />
+}
+
+function NftDetail({ id }: { id: string }) {
   const navigate = useNavigate()
   const location = useLocation()
   const [state, setState] = useState<State>({ status: 'loading' })
@@ -34,8 +41,6 @@ export default function NftDetailPage() {
 
   useEffect(() => {
     let cancelled = false
-    setState({ status: 'loading' })
-    setQuantity(1)
 
     getNft(id)
       .then((nft) => {
@@ -50,11 +55,16 @@ export default function NftDetailPage() {
         )
       })
 
-    // descarta a resposta se o usuário trocou de NFT antes de ela chegar
+    // descarta a resposta se o usuário sair da página antes de ela chegar
     return () => {
       cancelled = true
     }
   }, [id, attempt])
+
+  function retry() {
+    setState({ status: 'loading' })
+    setAttempt((a) => a + 1)
+  }
 
   function goBack() {
     if (location.state?.fromCatalog) navigate(-1)
@@ -73,7 +83,7 @@ export default function NftDetailPage() {
         <div role="alert">
           <p>Não foi possível carregar este NFT.</p>
           <button
-            onClick={() => setAttempt((a) => a + 1)}
+            onClick={retry}
             className="mt-3 bg-accent px-4 py-2 font-bold text-bg"
           >
             Tentar novamente
@@ -156,6 +166,7 @@ export default function NftDetailPage() {
                     Limite de quantidade atingido.
                   </p>
                 )}
+                <AddToCartButton nft={state.nft} quantity={quantity} />
               </div>
             )}
           </div>

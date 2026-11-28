@@ -20,16 +20,32 @@ export default function CatalogPage() {
   const [error, setError] = useState(false)
   const [params, setParams] = useSearchParams()
 
-  function load() {
-    setLoading(true)
-    setError(false)
-    getNfts()
-      .then(setNfts)
-      .catch(() => setError(true))
-      .finally(() => setLoading(false))
-  }
+  const [attempt, setAttempt] = useState(0)
 
-  useEffect(load, [])
+useEffect(() => {
+  let cancelled = false
+  getNfts()
+    .then((data) => {
+      if (cancelled) return
+      setNfts(data)
+      setError(false)
+      setLoading(false)
+    })
+    .catch(() => {
+      if (cancelled) return
+      setError(true)
+      setLoading(false)
+    })
+  return () => {
+    cancelled = true
+  }
+}, [attempt])
+
+function retry() {
+  setLoading(true)
+  setError(false)
+  setAttempt((a) => a + 1)
+}
 
   const filters = {
     q: params.get('q') ?? '',
@@ -130,7 +146,7 @@ export default function CatalogPage() {
             <div role="alert">
               <p>Não foi possível carregar os NFTs.</p>
               <button
-                onClick={load}
+                onClick={retry}
                 className="mt-3 bg-accent px-4 py-2 font-bold text-bg"
               >
                 Tentar novamente
