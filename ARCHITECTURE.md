@@ -1,0 +1,74 @@
+# Arquitetura, decisões e limitações
+
+## Escopo entregue
+
+Catálogo, detalhe do NFT e carrinho, com dados locais. Esta é uma entrega **parcial** do desafio.
+Os requisitos que não foram atendidos estão listados abaixo, sem disfarce.
+
+## Não atendido (e que o enunciado marca como eliminatório ou obrigatório)
+
+- **Stack obrigatória incompleta:** não foram usados TanStack Router, TanStack Query, shadcn/ui,
+  MSW, Socket.IO, Playwright nem Lighthouse. Foram usados React Router e `fetch` via Axios com
+  estado local (`useState`/`useEffect`).
+- **Sem camada de mocks de rede:** os dados são um JSON estático servido pelo Vite/Vercel.
+- **Sem tempo real:** nenhum evento `nft.updated` ou `order.updated`.
+- **Sem testes E2E** e **sem auditoria Lighthouse.**
+- **Fluxos ausentes:** login, cadastro, sessão, favoritos, cupom, pagamento, confirmação de
+  pedido, perfil e carteiras. O botão "Finalizar compra" do carrinho fica desativado e identificado
+  como fora do escopo, para não aparentar sucesso funcional.
+- **Fidelidade ao Figma parcial:** cores e fonte foram aproximadas a partir de imagem do layout;
+  o layout mobile não foi verificado quadro a quadro.
+
+## Estrutura
+
+```
+src/
+  components/   cabeçalho, hero, card, skeleton, filtros, paginação, botão de adicionar
+  context/      CartContext (estado do carrinho + localStorage)
+  lib/          catalog (filtros, ordenação, paginação), eth (cálculo), format
+  pages/        CatalogPage, NftDetailPage, CartPage, NotFoundPage
+  services/     nfts (acesso aos dados via Axios)
+  types/        tipos do domínio (Nft, categorias, redes)
+```
+
+## Decisões
+
+**Estado dos filtros na URL.** Busca, categorias, redes, faixa de preço, ordenação e página são
+lidos de `useSearchParams`; não há `useState` para eles. Isso dá refresh e histórico de graça. Valores
+inválidos na URL (página ou preço) são ignorados ou ajustados em vez de quebrar a tela.
+
+**Precisão em ETH.** Preços trafegam como string decimal (`"1.19"`). Somas e comparações usam
+`BigInt` em unidades de 10⁻¹⁸ (`lib/eth.ts`); `Number` só é usado na ordenação, onde não há
+acúmulo. Quantidades são inteiras.
+
+**Carrinho.** Guarda apenas `{ nftId, quantity }` no localStorage; preço e disponibilidade são
+lidos dos dados a cada renderização, então o resumo reflete o catálogo atual. A quantidade é
+limitada ao estoque e itens esgotados são sinalizados. Se o localStorage estiver indisponível, o
+carrinho continua funcionando em memória. A taxa de rede (0,0025 ETH) é fixa e simulada.
+
+**Respostas obsoletas.** Os efeitos que buscam dados descartam a resposta se o componente
+foi desmontado ou o NFT mudou antes de ela chegar. A tela de detalhe usa `key={id}` para reiniciar o
+estado ao trocar de NFT.
+
+**Acessibilidade.** Foco visível global, `fieldset`/`legend` e `label` nos filtros, `aria-current`
+na paginação, `role="status"` e `aria-live` nos feedbacks, `aria-label` nos controles do carrinho,
+skeleton ocultado de leitores de tela e animação desativada com `prefers-reduced-motion`.
+
+## Desvios do Figma
+
+- **Faixa de preço:** o layout tem uma barra com duas alças; usei dois sliders nativos (mínimo e
+  máximo) com botão "Aplicar", por serem acessíveis por teclado sem dependência extra. Os limites
+  vêm dos preços dos dados, não de 0,02–12,30 ETH.
+- **Cabeçalho:** Mercado, Criadores, Aprenda e Entrar aparecem desativados (páginas fora do escopo).
+  A lupa leva ao catálogo, onde está a busca.
+- **Hero:** o carrossel (três pontos) não foi implementado; o botão "Explorar" rola até o catálogo.
+- **Abas "Novos lançamentos" e "Em alta"**, banners de promoção, "Diário da Cunhagem",
+  newsletter e rodapé: não implementados. Os campos `listedAt` e `trending` já existem nos dados.
+- **Imagens:** exportadas do Figma (4 imagens reaproveitadas pelos 30 NFTs).
+
+## Próximos passos, se houvesse mais tempo
+
+1. Migrar rotas e dados para TanStack Router e TanStack Query.
+2. Camada de rede com MSW (REST e Socket.IO) e cenários de falha.
+3. Autenticação, favoritos, cupom e checkout idempotente.
+4. Testes Playwright e auditoria Lighthouse.

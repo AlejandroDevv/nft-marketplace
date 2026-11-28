@@ -1,75 +1,58 @@
-# React + TypeScript + Vite
+# Kurio · Marketplace de NFTs
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Solução parcial do desafio técnico de frontend (NFT Marketplace), feita em React e TypeScript.
+Esta entrega cobre um **escopo reduzido**: catálogo, detalhe do NFT e carrinho.
+O que ficou de fora, e por quê, está descrito em [ARCHITECTURE.md](./ARCHITECTURE.md).
 
-Currently, two official plugins are available:
+- Repositório: https://github.com/AlejandroDevv/nft-marketplace
+- Aplicação publicada: https://nft-marketplace-nine-lovat.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack usada
 
-## React Compiler
+React, TypeScript, Vite, Tailwind CSS, Axios e React Router.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Como executar
 
-## Expanding the ESLint configuration
+Requisitos: Node.js 20 ou superior.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev        # desenvolvimento
+npm run build      # verificação de tipos + build de produção
+npm run preview    # serve o build localmente
+npm run lint       # análise estática
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Não há variáveis de ambiente, backend nem credenciais: os dados vêm de `public/data/nfts.json`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## O que está implementado
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Início:** hero, catálogo com busca, filtros (coleções, faixa de preço e rede), ordenação e paginação (9 por página).
+- **URL como estado:** busca, filtros, ordenação e página ficam na URL e sobrevivem a refresh e ao histórico do navegador. Mudar um filtro volta para a página 1.
+- **Detalhe do NFT** (`/nft/:id`): acesso direto, NFT inexistente, NFT esgotado e limite de quantidade pelo estoque.
+- **Carrinho** (`/carrinho`): adicionar, alterar quantidade, remover, subtotal, taxa de rede e total. Persiste após refresh (localStorage).
+- **Rotas inexistentes:** página de "não encontrado".
+- **Estados de interface:** skeleton com shimmer (respeita `prefers-reduced-motion`), erro com nova tentativa e resultado vazio.
 
+## Como reproduzir os casos de borda
+
+| Caso | Como ver |
+| --- | --- |
+| NFT inexistente | abrir `/nft/999` |
+| NFT esgotado | abrir `/nft/5` |
+| Rota inexistente | abrir `/qualquer-coisa` |
+| Página fora do intervalo | abrir `/?page=999` (cai na última página) |
+| Resultado vazio | buscar por `zzz` |
+| Skeleton | DevTools → Network → Slow 4G → recarregar |
+| Erro de carregamento | DevTools → Network → Offline → recarregar → "Tentar novamente" |
+
+## Dados de exemplo
+
+`public/data/nfts.json` tem 30 NFTs. Os 9 primeiros vêm do layout; o restante é gerado de forma
+determinística por `scripts/expand-nfts.mjs` (rodar de novo produz o mesmo resultado):
+
+```bash
+node scripts/expand-nfts.mjs
 ```
+
+Categorias e redes dos NFTs são inventadas para exercitar os filtros.
