@@ -1,13 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { getNfts } from './services/nfts'
 import type { Nft } from './types/nft'
 import { NftCard } from './components/NftCard'
 import { NftCardSkeleton } from './components/NftCardSkeleton'
+import { FilterSidebar } from './components/FilterSidebar'
+import { SORT_OPTIONS, applyFilters, parseSort } from './lib/catalog'
 
 export default function App() {
   const [nfts, setNfts] = useState<Nft[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
+  const [params, setParams] = useSearchParams()
 
   function load() {
     setLoading(true)
@@ -20,27 +24,123 @@ export default function App() {
 
   useEffect(load, [])
 
+  const filters = {
+    q: params.get('q') ?? '',
+    categories: params.getAll('category'),
+    networks: params.getAll('network'),
+    sort: parseSort(params.get('sort')),
+  }
+
+  const visible = useMemo(
+    () => applyFilters(nfts, filters),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [nfts, params],
+  )
+
+  function setValue(key: string, value: string, replace = false) {
+    const next = new URLSearchParams(params)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    next.delete('page') // mudou o filtro: volta para a primeira página
+    setParams(next, { replace })
+  }
+
+  function toggle(key: 'category' | 'network', value: string) {
+    const next = new URLSearchParams(params)
+    const current = next.getAll(key)
+    next.delete(key)
+    const updated = current.includes(value)
+      ? current.filter((v) => v !== value)
+      : [...current, value]
+    updated.forEach((v) => next.append(key, v))
+    next.delete('page')
+    setParams(next)
+  }
+
+  function clearFilters() {
+    setParams({})
+  }
+
   return (
     <main className="mx-auto max-w-6xl p-6">
-      <h1 className="mb-6 text-xl font-bold">Todos os NFTs</h1>
+      <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
+        <FilterSidebar
+          nfts={nfts}
+          categories={filters.categories}
+          networks={filters.networks}
+          onToggle={toggle}
+        />
 
-      {error ? (
-        <div role="alert">
-          <p>Não foi possível carregar os NFTs.</p>
-          <button
-            onClick={load}
-            className="mt-3 bg-accent px-4 py-2 font-bold text-bg"
-          >
-            Tentar novamente
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {loading
-            ? Array.from({ length: 6 }).map((_, i) => <NftCardSkeleton key={i} />)
-            : nfts.map((nft) => <NftCard key={nft.id} nft={nft} />)}
-        </div>
-      )}
+        <section>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <label htmlFor="search" className="sr-only">
+                Buscar NFT
+              </label>
+              <input
+                id="search"
+                type="search"
+                placeholder="Buscar NFT..."
+                value={filters.q}
+                onChange={(e) => setValue('q', e.target.value, true)}
+                className="bg-surface px-3 py-2 text-sm"
+              />
+            </div>
+
+            <div className="text-sm">
+              <label htmlFor="sort" className="mr-2">
+                Ordenar por:
+              </label>
+              <select
+                id="sort"
+                value={filters.sort}
+                onChange={(e) => setValue('sort', e.target.value)}
+                className="bg-surface px-2 py-2"
+              >
+                {SORT_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {error ? (
+            <div role="alert">
+              <p>Não foi possível carregar os NFTs.</p>
+              <button
+                onClick={load}
+                className="mt-3 bg-accent px-4 py-2 font-bold text-bg"
+              >
+                Tentar novamente
+              </button>
+            </div>
+          ) : loading ? (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <NftCardSkeleton key={i} />
+              ))}
+            </div>
+          ) : visible.length === 0 ? (
+            <div role="status">
+              <p>Nenhum NFT encontrado com esses filtros.</p>
+              <button
+                onClick={clearFilters}
+                className="mt-3 bg-accent px-4 py-2 font-bold text-bg"
+              >
+                Limpar filtros
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {visible.map((nft) => (
+                <NftCard key={nft.id} nft={nft} />
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </main>
   )
 }
