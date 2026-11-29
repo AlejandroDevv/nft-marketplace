@@ -2,14 +2,20 @@ import { Link } from 'react-router-dom'
 import type { Nft } from '../types/nft'
 import { formatEth } from '../lib/format'
 
-export function NftCard({ nft }: { nft: Nft }) {
+export function NftCard({
+  nft,
+  fromCatalog = true,
+}: {
+  nft: Nft
+  fromCatalog?: boolean
+}) {
   const soldOut = nft.available === 0
 
   return (
     <article className="bg-surface">
       <Link
         to={`/nft/${nft.id}`}
-        state={{ fromCatalog: true }}
+        state={{ fromCatalog }}
         className="block p-3"
       >
         <div className="relative aspect-square overflow-hidden">

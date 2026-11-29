@@ -1,25 +1,27 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { NftNotFoundError, getNft } from '../services/nfts'
-import { formatEth } from '../lib/format'
-import { AddToCartButton } from '../components/AddToCartButton'
-import type { Nft } from '../types/nft'
+import { NftNotFoundError, getNftDetail, type NftDetailData } from '../services/nfts'
+import { NftGallery } from '../components/NftGallery'
+import { NftPurchasePanel } from '../components/NftPurchasePanel'
+import { NftTabs } from '../components/NftTabs'
+import { NftCard } from '../components/NftCard'
 
 type State =
   | { status: 'loading' }
   | { status: 'error' }
   | { status: 'not-found' }
-  | { status: 'ready'; nft: Nft }
+  | { status: 'ready'; data: NftDetailData }
 
 function DetailSkeleton() {
   return (
-    <div className="grid gap-8 md:grid-cols-2" aria-hidden="true">
-      <div className="shimmer aspect-square" />
+    <div className="grid gap-8 lg:grid-cols-[572px_1fr]" aria-hidden="true">
+      <div className="shimmer aspect-square w-full" />
       <div>
-        <div className="shimmer h-4 w-1/3" />
-        <div className="shimmer mt-3 h-8 w-3/4" />
-        <div className="shimmer mt-4 h-6 w-1/4" />
-        <div className="shimmer mt-4 h-16 w-full" />
+        <div className="shimmer h-8 w-3/4" />
+        <div className="shimmer mt-3 h-6 w-1/3" />
+        <div className="shimmer mt-6 h-4 w-1/4" />
+        <div className="shimmer mt-3 h-16 w-full" />
+        <div className="shimmer mt-6 h-10 w-1/2" />
       </div>
     </div>
   )
@@ -37,14 +39,13 @@ function NftDetail({ id }: { id: string }) {
   const location = useLocation()
   const [state, setState] = useState<State>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
-  const [quantity, setQuantity] = useState(1)
 
   useEffect(() => {
     let cancelled = false
 
-    getNft(id)
-      .then((nft) => {
-        if (!cancelled) setState({ status: 'ready', nft })
+    getNftDetail(id)
+      .then((data) => {
+        if (!cancelled) setState({ status: 'ready', data })
       })
       .catch((err) => {
         if (cancelled) return
@@ -66,16 +67,28 @@ function NftDetail({ id }: { id: string }) {
     setAttempt((a) => a + 1)
   }
 
-  function goBack() {
+  function goToMarket() {
     if (location.state?.fromCatalog) navigate(-1)
     else navigate('/')
   }
 
   return (
     <main className="mx-auto max-w-6xl p-6">
-      <button onClick={goBack} className="mb-6 text-sm text-accent">
-        ← Voltar ao catálogo
-      </button>
+      <nav aria-label="Você está em" className="mb-4 text-sm font-bold">
+        <ol className="flex gap-2">
+          <li>
+            <Link to="/" className="hover:text-nav">
+              Início
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <button onClick={goToMarket} className="font-bold hover:text-nav">
+              Mercado
+            </button>
+          </li>
+        </ol>
+      </nav>
 
       {state.status === 'loading' && <DetailSkeleton />}
 
@@ -107,70 +120,32 @@ function NftDetail({ id }: { id: string }) {
       )}
 
       {state.status === 'ready' && (
-        <div className="grid gap-8 md:grid-cols-2">
-          <img
-            src={state.nft.image}
-            alt={state.nft.name}
-            className="aspect-square w-full object-cover"
-          />
-
-          <div>
-            <p className="text-sm text-muted">
-              {state.nft.category} · {state.nft.network}
-            </p>
-            <h1 className="mt-2 text-2xl font-bold">{state.nft.name}</h1>
-
-            <p className="mt-4 text-xl font-bold text-accent">
-              {formatEth(state.nft.priceEth)}
-              {state.nft.originalPriceEth && (
-                <span className="ml-2 text-base font-normal text-muted line-through">
-                  {formatEth(state.nft.originalPriceEth)}
-                </span>
-              )}
-            </p>
-
-            <p className="mt-4 text-sm">{state.nft.description}</p>
-
-            {state.nft.available === 0 ? (
-              <p role="status" className="mt-6 font-bold">
-                Esgotado
-              </p>
-            ) : (
-              <div className="mt-6">
-                <p className="text-sm text-muted">
-                  Disponível: {state.nft.available}
-                </p>
-                <div className="mt-2 flex items-center gap-3">
-                  <button
-                    aria-label="Diminuir quantidade"
-                    onClick={() => setQuantity((q) => q - 1)}
-                    disabled={quantity <= 1}
-                    className="h-9 w-9 bg-surface disabled:opacity-40"
-                  >
-                    −
-                  </button>
-                  <output aria-live="polite" className="min-w-8 text-center">
-                    {quantity}
-                  </output>
-                  <button
-                    aria-label="Aumentar quantidade"
-                    onClick={() => setQuantity((q) => q + 1)}
-                    disabled={quantity >= state.nft.available}
-                    className="h-9 w-9 bg-surface disabled:opacity-40"
-                  >
-                    +
-                  </button>
-                </div>
-                {quantity >= state.nft.available && (
-                  <p className="mt-2 text-xs text-muted">
-                    Limite de quantidade atingido.
-                  </p>
-                )}
-                <AddToCartButton nft={state.nft} quantity={quantity} />
-              </div>
-            )}
+        <>
+          <div className="grid gap-8 lg:grid-cols-[572px_1fr]">
+            <NftGallery nft={state.data.nft} />
+            <NftPurchasePanel nft={state.data.nft} />
           </div>
-        </div>
+
+          <NftTabs nft={state.data.nft} />
+
+          {state.data.related.length > 0 && (
+            <section className="mt-16" aria-labelledby="related-title">
+              <h2
+                id="related-title"
+                className="border-b border-accent/30 pb-2 font-bold text-nav"
+              >
+                Mais desta coleção
+              </h2>
+              <ul className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5">
+                {state.data.related.map((n) => (
+                  <li key={n.id}>
+                    <NftCard nft={n} fromCatalog={false} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
       )}
     </main>
   )

@@ -1,7 +1,7 @@
-import { Link, NavLink } from 'react-router-dom'
-import { useCart } from '../context/CartContext'
+import { Link, NavLink, useMatch } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
-const OUT_OF_SCOPE = ['Mercado', 'Criadores', 'Aprenda']
+const OUT_OF_SCOPE = ["Mercado", "Criadores", "Aprenda"];
 
 function SearchIcon() {
   return (
@@ -18,7 +18,7 @@ function SearchIcon() {
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
     </svg>
-  )
+  );
 }
 
 function CartIcon() {
@@ -38,11 +38,12 @@ function CartIcon() {
       <circle cx="18" cy="20" r="1" />
       <path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6" />
     </svg>
-  )
+  );
 }
 
 export function Header() {
-  const { count } = useCart()
+  const { count } = useCart();
+  const onDetail = useMatch("/nft/:id") !== null;
 
   return (
     <header className="border-b border-surface">
@@ -60,23 +61,33 @@ export function Header() {
               to="/"
               end
               className={({ isActive }) =>
-                isActive ? 'border-b-2 border-nav pb-1 text-nav' : ''
+                isActive ? "border-b-2 border-nav pb-1 text-nav" : ""
               }
             >
               Início
             </NavLink>
           </li>
-          {OUT_OF_SCOPE.map((label) => (
-            <li key={label}>
-              <span
-                aria-disabled="true"
-                title="Página fora do escopo desta entrega"
-                className="cursor-not-allowed text-muted opacity-60"
-              >
-                {label}
-              </span>
-            </li>
-          ))}
+          {OUT_OF_SCOPE.map((label) => {
+            const current = label === "Mercado" && onDetail;
+            return (
+              <li key={label}>
+                <span
+                  aria-current={current ? "page" : undefined}
+                  aria-disabled={current ? undefined : "true"}
+                  title={
+                    current ? undefined : "Página fora do escopo desta entrega"
+                  }
+                  className={
+                    current
+                      ? "border-b-2 border-nav pb-1 text-nav"
+                      : "cursor-not-allowed text-muted opacity-60"
+                  }
+                >
+                  {label}
+                </span>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-4">
@@ -86,7 +97,7 @@ export function Header() {
 
           <Link
             to="/carrinho"
-            aria-label={`Carrinho, ${count} ${count === 1 ? 'item' : 'itens'}`}
+            aria-label={`Carrinho, ${count} ${count === 1 ? "item" : "itens"}`}
             className="relative"
           >
             <CartIcon />
@@ -107,5 +118,5 @@ export function Header() {
         </div>
       </nav>
     </header>
-  )
+  );
 }

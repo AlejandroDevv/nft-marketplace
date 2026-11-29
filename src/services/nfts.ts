@@ -10,9 +10,19 @@ export async function getNfts(): Promise<Nft[]> {
   return data
 }
 
-export async function getNft(id: string): Promise<Nft> {
+export interface NftDetailData {
+  nft: Nft
+  related: Nft[]
+}
+
+export async function getNftDetail(id: string, limit = 5): Promise<NftDetailData> {
   const nfts = await getNfts()
   const nft = nfts.find((n) => n.id === id)
   if (!nft) throw new NftNotFoundError()
-  return nft
+
+  const related = nfts
+    .filter((n) => n.id !== id && n.category === nft.category)
+    .slice(0, limit)
+
+  return { nft, related }
 }

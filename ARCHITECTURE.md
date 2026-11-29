@@ -74,6 +74,13 @@ skeleton ocultado de leitores de tela e animação desativada com `prefers-reduc
   artigos estão fora do escopo.
   newsletter e rodapé: não implementados. Os campos `listedAt` e `trending` já existem nos dados.
 - **Imagens:** exportadas do Figma (4 imagens reaproveitadas pelos 30 NFTs).
+- **Detalhe do NFT:** "Comprar" adiciona ao carrinho e abre `/carrinho` (checkout fora do escopo).
+  "Favoritar", compartilhar e a aba de avaliações aparecem desativados. A galeria repete a mesma
+  imagem, porque cada NFT tem uma só nos dados; a lupa abre um `<dialog>` nativo. As etiquetas de
+  edição são apenas informativas. "Mais desta coleção" lista só NFTs da mesma categoria, sem
+  carrossel. Rótulos "Contrato" e "Direitos autorais" corrigidos, pois estavam trocados no layout.
+- **Dados derivados:** token, avaliações, atributos e textos longos são simulados por
+  `lib/nftDetails.ts` a partir do próprio NFT, de forma determinística. A nota (4,5) é fixa.
 
 ## Próximos passos, se houvesse mais tempo
 
