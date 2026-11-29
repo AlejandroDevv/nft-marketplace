@@ -50,12 +50,14 @@ export function FeatureStrip() {
               id="newsletter-email"
               type="email"
               disabled
+              title="Inscrição indisponível nesta versão (fora do escopo)"
               placeholder="digite seu e-mail..."
               className="min-w-0 flex-1 bg-bg px-3 py-2 text-sm opacity-60"
             />
             <button
               type="submit"
               disabled
+              title="Inscrição indisponível nesta versão (fora do escopo)"
               className="bg-accent px-4 py-2 text-sm font-bold text-bg opacity-50"
             >
               Enviar
@@ -65,7 +67,6 @@ export function FeatureStrip() {
             Receba lançamentos selecionados, histórias de criadores e novidades
             do mercado.
           </p>
-          <p className="mt-1 text-xs"></p>
         </div>
       </div>
     </section>
