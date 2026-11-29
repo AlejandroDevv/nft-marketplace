@@ -64,3 +64,12 @@ node scripts/expand-nfts.mjs
 ```
 
 Categorias e redes dos NFTs são inventadas para exercitar os filtros.
+
+## Uso de IA
+
+Usei o Claude (Anthropic) como assistente durante o desenvolvimento, em formato de pair
+programming: ele gerou a maior parte do código e da estrutura, e eu defini o escopo reduzido,
+adaptei o layout do Figma, executei e testei cada etapa, depurei os problemas que apareceram
+(nomes de arquivo, cache do Vite, avisos de lint, comportamento do modal) e decidi o que ficaria
+fora da entrega. Considerei o prazo de 2 dias incompatível com o escopo completo do desafio e
+priorizei entregar uma parte funcional e bem documentada.
