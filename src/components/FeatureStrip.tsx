@@ -1,20 +1,20 @@
 const FEATURES = [
   {
-    letter: 'W',
-    title: 'Segurança da carteira',
-    text: 'Proteja sua carteira e colecione arte digital verificada com confiança.',
+    letter: "W",
+    title: "Segurança da carteira",
+    text: "Proteja sua carteira e colecione arte digital verificada com confiança.",
   },
   {
-    letter: 'C',
-    title: 'Criadores em destaque',
-    text: 'Conheça artistas, estúdios e comunidades que moldam a cultura digital na rede.',
+    letter: "C",
+    title: "Criadores em destaque",
+    text: "Conheça artistas, estúdios e comunidades que moldam a cultura digital na rede.",
   },
   {
-    letter: 'D',
-    title: 'Alertas de lançamentos',
-    text: 'Receba calendários de cunhagem, novidades de listas de acesso e análises do mercado.',
+    letter: "D",
+    title: "Alertas de lançamentos",
+    text: "Receba calendários de cunhagem, novidades de listas de acesso e análises do mercado.",
   },
-]
+];
 
 export function FeatureStrip() {
   return (
@@ -25,7 +25,10 @@ export function FeatureStrip() {
 
       <div className="grid gap-8 lg:grid-cols-4">
         {FEATURES.map((f) => (
-          <div key={f.title} className="lg:border-r lg:border-accent/30 lg:pr-6">
+          <div
+            key={f.title}
+            className="lg:border-r lg:border-accent/30 lg:pr-6"
+          >
             <div
               aria-hidden="true"
               className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-xl font-bold text-bg"
@@ -62,11 +65,9 @@ export function FeatureStrip() {
             Receba lançamentos selecionados, histórias de criadores e novidades
             do mercado.
           </p>
-          <p className="mt-1 text-xs">
-            Inscrição indisponível nesta versão (fora do escopo).
-          </p>
+          <p className="mt-1 text-xs"></p>
         </div>
       </div>
     </section>
-  )
+  );
 }
