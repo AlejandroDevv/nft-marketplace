@@ -1,14 +1,41 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Nft } from '../types/nft'
 
 const THUMBS = 4
 
 export function NftGallery({ nft }: { nft: Nft }) {
   const [active, setActive] = useState(0)
-  const dialogRef = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
 
   // cada NFT tem uma única imagem nos dados: a galeria repete a mesma, como no Figma
   const images = Array.from({ length: THUMBS }, () => nft.image)
+
+  useEffect(() => {
+    if (!open) return
+    const trigger = triggerRef.current
+    const previousOverflow = document.body.style.overflow
+
+    closeRef.current?.focus()
+    document.body.style.overflow = 'hidden'
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setOpen(false)
+      // o botão Fechar é o único elemento focável do modal: o Tab não sai dele
+      if (e.key === 'Tab') {
+        e.preventDefault()
+        closeRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
+      trigger?.focus() // devolve o foco para a lupa
+    }
+  }, [open])
 
   return (
     <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-7">
@@ -40,8 +67,11 @@ export function NftGallery({ nft }: { nft: Nft }) {
           className="aspect-square w-full rounded-2xl object-cover"
         />
         <button
-          onClick={() => dialogRef.current?.showModal()}
+          ref={triggerRef}
+          type="button"
+          onClick={() => setOpen(true)}
           aria-label="Ampliar imagem"
+          aria-haspopup="dialog"
           className="absolute right-7 top-7 flex h-8 w-8 items-center justify-center rounded-full bg-bg text-text"
         >
           <svg
@@ -60,27 +90,34 @@ export function NftGallery({ nft }: { nft: Nft }) {
         </button>
       </div>
 
-      {/* diálogo nativo: já prende o foco, fecha com Esc e devolve o foco ao botão */}
-      <dialog
-        ref={dialogRef}
-        aria-label={`${nft.name}, imagem ampliada`}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) e.currentTarget.close()
-        }}
-        className="m-auto max-h-[90vh] max-w-[90vw] bg-surface p-4 text-text backdrop:bg-black/80"
-      >
-        <button
-          onClick={() => dialogRef.current?.close()}
-          className="mb-3 ml-auto block bg-accent px-3 py-1 text-sm font-bold text-bg"
+      {open && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${nft.name}, imagem ampliada`}
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
         >
-          Fechar
-        </button>
-        <img
-          src={images[active]}
-          alt={nft.name}
-          className="max-h-[75vh] w-auto max-w-full object-contain"
-        />
-      </dialog>
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-full max-w-full overflow-auto bg-surface p-4"
+          >
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={() => setOpen(false)}
+              className="mb-3 ml-auto block bg-accent px-3 py-1 text-sm font-bold text-bg"
+            >
+              Fechar
+            </button>
+            <img
+              src={images[active]}
+              alt={nft.name}
+              className="max-h-[75vh] w-auto max-w-full object-contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   )
 }

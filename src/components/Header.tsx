@@ -91,7 +91,7 @@ export function Header() {
         </ul>
 
         <div className="flex items-center gap-4">
-          <Link to="/" aria-label="Buscar NFTs">
+          <Link to="/" state={{ focusSearch: true }} aria-label="Buscar NFTs">
             <SearchIcon />
           </Link>
 

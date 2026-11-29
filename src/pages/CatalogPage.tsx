@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { getNfts } from '../services/nfts'
 import type { Nft } from '../types/nft'
 import { NftCard } from '../components/NftCard'
@@ -24,6 +24,15 @@ export default function CatalogPage() {
   const [error, setError] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [params, setParams] = useSearchParams()
+  const location = useLocation()
+const focusSearch = Boolean(location.state?.focusSearch)
+
+useEffect(() => {
+  if (!focusSearch) return
+  const input = document.getElementById('search')
+  input?.scrollIntoView({ block: 'center' })
+  input?.focus()
+}, [focusSearch, location.key])
 
   useEffect(() => {
     let cancelled = false
