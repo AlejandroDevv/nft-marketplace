@@ -13,19 +13,16 @@ Os requisitos que não foram atendidos estão listados abaixo, sem disfarce.
 - **Sem camada de mocks de rede:** os dados são um JSON estático servido pelo Vite/Vercel.
 - **Sem tempo real:** nenhum evento `nft.updated` ou `order.updated`.
 - **Sem testes E2E** e **sem auditoria Lighthouse.**
-- **Fluxos ausentes:** login, cadastro, sessão, favoritos, cupom, pagamento, confirmação de
-  pedido, perfil e carteiras. O botão "Finalizar compra" do carrinho fica desativado e identificado
-  como fora do escopo, para não aparentar sucesso funcional.
-- **Fidelidade ao Figma parcial:** cores e fonte foram aproximadas a partir de imagem do layout;
-  o layout mobile não foi verificado quadro a quadro.
+- **Fluxos ausentes:** login, cadastro, sessão, favoritos, cupom, pagamento, confirmação de pedido, perfil e carteiras. O botão "Finalizar compra" do carrinho fica desativado e identificado como fora do escopo, para não aparentar sucesso funcional.
+- **Fidelidade ao Figma parcial:** as cores seguem os valores do layout, mas a família da fonte não foi identificada e usa a monoespaçada do sistema; o layout mobile não foi verificado quadro a quadro; a tela de detalhes foi feita para desktop.
 
 ## Estrutura
 
 ```
 src/
-  components/   cabeçalho, hero, card, skeleton, filtros, paginação, botão de adicionar
+   components/   cabeçalho, rodapé, hero, banners, diário, recursos, card, skeleton, filtros, paginação, galeria, painel de compra e abas do detalhe
   context/      CartContext (estado do carrinho + localStorage)
-  lib/          catalog (filtros, ordenação, paginação), eth (cálculo), format
+    lib/          catalog (filtros, ordenação, paginação), eth (cálculo), format, nftDetails
   pages/        CatalogPage, NftDetailPage, CartPage, NotFoundPage
   services/     nfts (acesso aos dados via Axios)
   types/        tipos do domínio (Nft, categorias, redes)

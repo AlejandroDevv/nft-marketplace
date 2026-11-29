@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useCart } from '../context/CartContext'
+import { useCart } from '../context/cart'
 import { formatEth } from '../lib/format'
 import { CURRENT_EDITION, EDITIONS, getExtras } from '../lib/nftDetails'
 import type { Nft } from '../types/nft'

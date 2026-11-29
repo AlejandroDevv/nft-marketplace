@@ -1,5 +1,5 @@
 import { Link, NavLink, useMatch } from "react-router-dom";
-import { useCart } from "../context/CartContext";
+import { useCart } from '../context/cart'
 
 const OUT_OF_SCOPE = ["Mercado", "Criadores", "Aprenda"];
 

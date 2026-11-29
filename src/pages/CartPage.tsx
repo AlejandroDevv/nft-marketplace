@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useCart } from '../context/CartContext'
+import { useCart } from '../context/cart'
 import { getNfts } from '../services/nfts'
 import { formatWei, toWei } from '../lib/eth'
 import type { Nft } from '../types/nft'

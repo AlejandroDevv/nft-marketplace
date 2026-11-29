@@ -1,28 +1,13 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from 'react'
-
-export interface CartItem {
-  nftId: string
-  quantity: number
-}
-
-interface CartValue {
-  items: CartItem[]
-  count: number
-  add: (nftId: string, quantity: number, max: number) => void
-  setQuantity: (nftId: string, quantity: number, max: number) => void
-  remove: (nftId: string) => void
-}
+import { CartContext, type CartItem } from './cart'
 
 const STORAGE_KEY = 'kurio:cart'
-const CartContext = createContext<CartValue | null>(null)
 
 function load(): CartItem[] {
   try {
@@ -88,10 +73,4 @@ export function CartProvider({ children }: { children: ReactNode }) {
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
-}
-
-export function useCart() {
-  const ctx = useContext(CartContext)
-  if (!ctx) throw new Error('useCart deve ser usado dentro de CartProvider')
-  return ctx
 }
