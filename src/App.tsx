@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import { Header } from './components/Header'
+import { Footer } from './components/Footer'
 import CatalogPage from './pages/CatalogPage'
 import NftDetailPage from './pages/NftDetailPage'
 import CartPage from './pages/CartPage'
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/carrinho" element={<CartPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <Footer />
     </>
   )
 }

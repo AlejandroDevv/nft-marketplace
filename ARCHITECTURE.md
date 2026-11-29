@@ -62,8 +62,14 @@ skeleton ocultado de leitores de tela e animação desativada com `prefers-reduc
 - **Cabeçalho:** Mercado, Criadores, Aprenda e Entrar aparecem desativados (páginas fora do escopo).
   A lupa leva ao catálogo, onde está a busca.
 - **Hero:** o carrossel (três pontos) não foi implementado; o botão "Explorar" rola até o catálogo.
-- **Abas "Novos lançamentos" e "Em alta"**, newsletter e rodapé: não implementados. Os campos
-  `listedAt` e `trending` já existem nos dados.
+- **Abas "Novos lançamentos" e "Em alta":** não implementadas. Os campos `listedAt` e `trending`
+  já existem nos dados.
+- **Newsletter:** o campo e o botão aparecem desativados e identificados, porque não há backend
+  para receber o e-mail; evita aparentar sucesso funcional.
+- **Rodapé:** a faixa de recursos, a newsletter e a faixa de contato formam um bloco único e
+  aparecem em todas as páginas. Os links de "Coleções" aplicam o filtro no catálogo; os demais
+  links e as redes sociais aparecem desativados. Os ícones das redes são SVGs do conjunto Feather
+  (MIT). E-mail e telefone são dados de exemplo do layout.
 - **Diário da Cunhagem:** conteúdo estático; o "Ler mais" aparece desativado porque as páginas dos
   artigos estão fora do escopo.
   newsletter e rodapé: não implementados. Os campos `listedAt` e `trending` já existem nos dados.
